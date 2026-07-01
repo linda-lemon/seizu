@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GenreDAO {
+public class GenreDAO extends BaseDAO{
 
     public List<Genre> getGenresForManga(int mangaId) throws Exception {
         String sql = """
@@ -21,7 +21,7 @@ public class GenreDAO {
                 """;
         List<Genre> results = new ArrayList<>();
 
-        try (Connection conn = Database.connect();
+        try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, mangaId);

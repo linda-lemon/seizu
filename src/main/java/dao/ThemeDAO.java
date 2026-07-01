@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ThemeDAO {
+public class ThemeDAO extends BaseDAO{
 
     public List<Theme> getThemesForManga(int mangaId) throws Exception {
         String sql = """
@@ -21,7 +21,7 @@ public class ThemeDAO {
                 """;
         List<Theme> results = new ArrayList<>();
 
-        try (Connection conn = Database.connect();
+        try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, mangaId);

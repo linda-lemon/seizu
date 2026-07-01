@@ -5,6 +5,8 @@ public record Manga(
         String title,
         String titleEnglish,
         String titleJapanese,
+        String startDate,
+        String endDate,
         String type,
         double score,
         int scoredBy,

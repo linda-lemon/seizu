@@ -11,16 +11,17 @@ import java.util.List;
 
 public class Importer {
 
-    public static void main(String[] args) throws Exception {
+     static void main(String[] args) throws Exception {
 
         Connection conn = Database.connect();
         conn.setAutoCommit(false); // transactions??
 
+         // --- PREPARED STATEMENTS ---
         // --- manga insert ---
         String mangaSql =
-                "INSERT OR IGNORE INTO manga(manga_id, title, title_english, title_japanese, type, score, scored_by, status, chapters, volumes, " +
+                "INSERT OR IGNORE INTO manga(manga_id, title, title_english, title_japanese, start_date, end_date, type, score, scored_by, status, chapters, volumes, " +
                         "synopsis, background, main_picture) " +
-                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         PreparedStatement mangaPs = conn.prepareStatement(mangaSql);
 
@@ -30,11 +31,21 @@ public class Importer {
 
         PreparedStatement authorPs = conn.prepareStatement(authorSql);
 
-        // --- manga_authors insert ---
         String linkSql =
                 "INSERT OR IGNORE INTO manga_authors(manga_id, author_id, role) VALUES (?, ?, ?)";
 
         PreparedStatement linkPs = conn.prepareStatement(linkSql);
+
+         // --- serialisation insert ---
+         String serialSql = "INSERT OR IGNORE INTO serialisations(name) VALUES (?)";
+         PreparedStatement serialPs = conn.prepareStatement(serialSql);
+
+         String findSerialSql = "SELECT serial_id FROM serialisations WHERE name = ?";
+         PreparedStatement findSerialPs = conn.prepareStatement(findSerialSql);
+
+         String linkSerialSql =
+                 "INSERT OR IGNORE INTO manga_serialisations(manga_id, serial_id) VALUES (?, ?)";
+         PreparedStatement linkSerialPs = conn.prepareStatement(linkSerialSql);
 
         // --- genre insert ---
         String genreSql = "INSERT OR IGNORE INTO genres(name) VALUES (?)";
@@ -58,6 +69,17 @@ public class Importer {
                 "INSERT OR IGNORE INTO manga_themes(manga_id, theme_id) VALUES (?, ?)";
         PreparedStatement linkThemePs = conn.prepareStatement(linkThemeSql);
 
+        // --- demographics insert ---
+        String demographicSql = "INSERT OR IGNORE INTO demographics(name) VALUES (?)";
+        PreparedStatement demographicPs = conn.prepareStatement(demographicSql);
+
+        String findDemographicSql = "SELECT demographic_id FROM demographics WHERE name = ?";
+        PreparedStatement findDemographicPs = conn.prepareStatement(findDemographicSql);
+
+        String linkDemographicSql =
+                "INSERT OR IGNORE INTO manga_demographics(manga_id, demographic_id) VALUES (?, ?)";
+        PreparedStatement linkDemographicPs = conn.prepareStatement(linkDemographicSql);
+
         // ---------------------------------------------------------------------------------
 
         Reader reader = Files.newBufferedReader(Paths.get("D:\\ASUS\\Programming\\IntelliJ IDEA Projects\\MangaProject\\src\\data\\manga.csv"));
@@ -71,7 +93,7 @@ public class Importer {
 
         for (CSVRecord record : parser) {
 
-            // --- FILTER SFW ---
+            // filter data
             if (record.get("sfw").equalsIgnoreCase("false")) {
                 continue;
             }
@@ -82,15 +104,17 @@ public class Importer {
             mangaPs.setString(2, record.get("title"));
             mangaPs.setString(3, record.get("title_english"));
             mangaPs.setString(4, record.get("title_japanese"));
-            mangaPs.setString(5, record.get("type"));
-            mangaPs.setDouble(6, parseDoubleSafe(record.get("score")));
-            mangaPs.setInt(7, parseIntSafe(record.get("scored_by")));
-            mangaPs.setString(8, record.get("status"));
-            mangaPs.setInt(9, parseIntSafe(record.get("chapters")));
-            mangaPs.setInt(10, parseIntSafe(record.get("volumes")));
-            mangaPs.setString(11, record.get("synopsis"));
-            mangaPs.setString(12, record.get("background"));
-            mangaPs.setString(13, record.get("main_picture"));
+            mangaPs.setString(5, record.get("start_date"));
+            mangaPs.setString(6, record.get("end_date"));
+            mangaPs.setString(7, record.get("type"));
+            mangaPs.setDouble(8, parseDoubleSafe(record.get("score")));
+            mangaPs.setInt(9, parseIntSafe(record.get("scored_by")));
+            mangaPs.setString(10, record.get("status"));
+            mangaPs.setInt(11, parseIntSafe(record.get("chapters")));
+            mangaPs.setInt(12, parseIntSafe(record.get("volumes")));
+            mangaPs.setString(13, record.get("synopsis"));
+            mangaPs.setString(14, record.get("background"));
+            mangaPs.setString(15, record.get("main_picture"));
 
             mangaPs.executeUpdate();
 
@@ -124,6 +148,7 @@ public class Importer {
                     authorPs.setString(3, lastName);
                     authorPs.executeUpdate();
 
+                    // add to manga_authors
                     linkPs.setInt(1, mangaId);
                     linkPs.setInt(2, authorId);
                     linkPs.setString(3, role);
@@ -151,7 +176,7 @@ public class Importer {
                     if (rs.next()) {
                         int genreId = rs.getInt("genre_id");
 
-                        // 3. link table
+                        // 3. add to manga_genres
                         linkGenrePs.setInt(1, mangaId);
                         linkGenrePs.setInt(2, genreId);
                         linkGenrePs.executeUpdate();
@@ -180,10 +205,70 @@ public class Importer {
                         if (rs.next()) {
                             int themeId = rs.getInt("theme_id");
 
-                            // 3. link table
+                            // 3. add to manga_themes
                             linkThemePs.setInt(1, mangaId);
                             linkThemePs.setInt(2, themeId);
                             linkThemePs.executeUpdate();
+                        }
+                    }
+                }
+            }
+
+            // --- DEMOGRAPHICS ---
+            String rawDemographics = record.get("demographics");
+
+            if (rawDemographics != null && !rawDemographics.isBlank()) {
+
+                List<String> demographics = parseStringList(rawDemographics);
+
+                for (String demographic : demographics) {
+
+                    // 1. insert demographic if not exists
+                    demographicPs.setString(1, demographic);
+                    demographicPs.executeUpdate();
+
+                    // 2. get demographic_id
+                    findDemographicPs.setString(1, demographic);
+
+                    try (ResultSet rs = findDemographicPs.executeQuery()) {
+
+                        if (rs.next()) {
+                            int demographicId = rs.getInt("demographic_id");
+
+                            // 3. add the manga_demographics
+                            linkDemographicPs.setInt(1, mangaId);
+                            linkDemographicPs.setInt(2, demographicId);
+                            linkDemographicPs.executeUpdate();
+                        }
+                    }
+                }
+            }
+
+            // --- SERIALISATIONS ---
+            String rawSerials = record.get("serializations");
+
+            if (rawSerials != null && !rawSerials.isBlank()) {
+
+                List<String> serials = parseStringList(rawSerials);
+
+                for (String serial : serials) {
+
+                    // 1. insert serialisation if not exists
+                    serialPs.setString(1, serial);
+                    serialPs.executeUpdate();
+
+                    // 2. get serial_id
+                    findSerialPs.setString(1, serial);
+
+                    try (ResultSet rs = findSerialPs.executeQuery()) {
+
+                        if (rs.next()) {
+                            int serialId = rs.getInt("serial_id");
+
+                            // 3. add the manga_serialisations
+                            linkSerialPs.setInt(1, mangaId);
+                            linkSerialPs.setInt(2, serialId);
+                            linkSerialPs.executeUpdate();
                         }
                     }
                 }
@@ -197,9 +282,16 @@ public class Importer {
     }
 
     // --- Helper methods ---
-    private static int parseIntSafe(String v) {
-        if (v == null || v.isEmpty()) return 0;
-        return Integer.parseInt(v);
+
+    /**
+     * Converts string input into int.
+     * Stores unavailable dates as NULL.
+     * @param value String input
+     * @return integer value
+     */
+    private static int parseIntSafe(String value) {
+        if (value == null || value.isEmpty()) return 0;
+        return Integer.parseInt(value);
     }
 
     private static double parseDoubleSafe(String v) {

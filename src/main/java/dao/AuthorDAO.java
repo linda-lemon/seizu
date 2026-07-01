@@ -1,7 +1,6 @@
 package dao;
 
 import model.Author;
-import util.Database;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -10,7 +9,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AuthorDAO {
+public class AuthorDAO extends BaseDAO{
 
     public List<Author> getAuthorsForManga(int mangaId) throws Exception {
         String sql = """
@@ -22,7 +21,7 @@ public class AuthorDAO {
 
         List<Author> authors = new ArrayList<>();
 
-        try (Connection conn = Database.connect();
+        try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, mangaId);
