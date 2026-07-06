@@ -1,7 +1,7 @@
 package model;
 
 public record Serialisation(
-        int serialId,
+        int serialisationId,
         String name
 ) {
 }

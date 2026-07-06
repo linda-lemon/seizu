@@ -1,6 +1,7 @@
 package dao;
 
 import model.Genre;
+import model.Genre;
 import util.Database;
 
 import java.sql.Connection;
@@ -9,6 +10,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+/**
+ * TODO This class is simply a duplicate of AuthorDAO. Consider abstracting to parent structure in future.
+ * (along with corresponding servlets)
+ * FIXME temporarily hiding ecchi genre
+ */
 
 public class GenreDAO extends BaseDAO{
 
@@ -34,6 +41,81 @@ public class GenreDAO extends BaseDAO{
             }
         }
         return results;
+    }
+
+    public List<Genre> getAllGenres() throws Exception {
+
+        String sql = """
+                SELECT *
+                FROM genres
+                WHERE genre_id != 63
+                ORDER BY name
+                """;
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            List<Genre> genres = new ArrayList<>();
+
+            while (rs.next()) {
+                genres.add(mapRow(rs));
+            } //catch statement?
+
+            return genres;
+        }
+    }
+
+    public Genre getGenreById(int id) throws Exception {
+
+        String sql = """
+                SELECT *
+                FROM genres
+                WHERE genre_id != 63 AND genre_id = ? -- prepared statement
+                """;
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null; // no manga found
+                }
+
+                return mapRow(rs);
+            }
+        }
+    }
+
+    // search genre by name
+    public List<Genre> searchGenres(String query) throws Exception {
+
+        String sql = """
+                SELECT *
+                FROM genres
+                WHERE genre_id != 63 AND name LIKE ?
+                """;
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            String pattern = "%" + query + "%";
+
+            ps.setString(1, pattern);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                List<Genre> results = new ArrayList<>();
+
+                while (rs.next()) {
+                    results.add(mapRow(rs));
+                }
+
+                return results;
+            }
+        }
     }
 
     //helper methods
