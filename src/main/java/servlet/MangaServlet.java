@@ -175,7 +175,7 @@ public class MangaServlet extends BaseServlet {
         criteria.setPage(
                 parseIntOrDefault(request.getParameter("page"), 1));
         criteria.setPageSize(
-                parseIntOrDefault(request.getParameter("pageSize"), 20));
+                parseIntOrDefault(request.getParameter("pageSize"), 21));
 
         return criteria;
     }

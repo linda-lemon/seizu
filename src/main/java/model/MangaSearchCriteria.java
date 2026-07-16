@@ -20,7 +20,7 @@ public class MangaSearchCriteria {
     private MatchMode matchMode = MatchMode.ANY; //defaulting to ANY means existing URLs still work
 
     private int page = 1;
-    private int pageSize = 20;
+    private int pageSize = 21;
 
     public MangaSearchCriteria() {
     }

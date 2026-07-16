@@ -1,0 +1,130 @@
+html, body {
+    height: 100%;
+    margin: 10px;
+}
+
+body {
+    font-family: "Century Schoolbook", serif;
+    background: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.layout {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+
+    min-height: 0; /* allows children to shrink & scroll instead of forcing page to be tall */
+    overflow: hidden;
+}
+
+/* Top bar */
+.topbar {
+    display: flex;
+    justify-content: center; /* horizontally center */
+    align-items: center; /* vertically align */
+    text-align: center;/* centre text*/
+
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 250px;
+
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 10px;
+
+    overflow-y: auto;
+}
+
+/* Filter group spacing */
+.filter-group {
+    margin-bottom: 15px;
+}
+
+/* Filter group labels */
+.filter-group > label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.sidebar input [type="text"],
+.sidebar select {
+    width: 100%;
+}
+
+input, select, button {
+    padding: 8px;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-row input {
+    margin: 0;
+}
+
+.checkbox-row span {
+    flex: 1;
+}
+
+/* --- Main content --- */
+.main {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+}
+
+/* Results grid */
+.results {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* Manga cards */
+.card {
+    align-items: center;
+    background: #222;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Page navigation bar */
+.pagination {
+    padding: 10px;
+
+    display: flex;
+    justify-content: center; /* horizontally center */
+    align-items: center; /* vertically align */
+    gap: 15px; /* space between buttons and page number */
+
+}

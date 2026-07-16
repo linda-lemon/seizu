@@ -1,0 +1,29 @@
+/* --- Sidebar --- */
+.text-sidebar {
+
+    flex: 1;
+
+    flex-direction: column;
+
+    min-height: 0;
+    background:#222;
+    padding: 20px;
+
+    border-radius: 10px;
+
+    overflow-y: auto;
+}
+
+
+/* --- Manga Cover - fixed width --- */
+.manga-image{
+    width: 400px;
+    flex-shrink: 0;
+    text-align: center; /*styling alt text*/
+}
+
+.manga-image img{
+    border-radius: 8px;
+    border: 1px solid darkgray;
+
+}

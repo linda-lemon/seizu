@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Manga Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="topbar">
+    <h1><(*^_^*)></h1>
+</div>
+
+<div class="layout">
+
+    <!-- SIDEBAR FILTERS -->
+    <div class="sidebar">
+
+        <h2>Filters</h2>
+
+        <div class="filter-group">
+            <label>Search</label>
+            <input id="searchBox" placeholder="Search manga..."/>
+        </div>
+
+        <div class="filter-group">
+            <label>Author ID</label>
+            <input id="authorInput" placeholder="e.g. 1939"/>
+        </div>
+
+        <div class="filter-group">
+            <label>Genres</label>
+            <div id="genreContainer"></div>  <!--js inserted here-->
+        </div>
+
+        <div class="filter-group">
+            <label>Demographics</label>
+            <div id="demographicContainer" class="radio-group"></div>
+        </div>
+
+        <div class="filter-group">
+            <label>Match Mode</label>
+            <select id="matchMode">
+                <option value="any">Match Any</option>
+                <option value="all">Match All</option>
+            </select>
+        </div>
+
+        <button onclick="searchManga()">Search</button> <!--link to javascript function-->
+    </div>
+
+    <!-- MAIN RESULTS -->
+    <div class="main">
+
+        <div id="results" class="results"></div>
+    </div>
+</div>
+
+<!--bottom bar-->
+<div class="pagination">
+    <button onclick="prevPage()">Prev</button>
+    <span id="pageInfo"></span>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

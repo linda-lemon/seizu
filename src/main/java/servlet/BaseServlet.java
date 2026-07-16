@@ -10,10 +10,14 @@ public abstract class BaseServlet extends HttpServlet {
 
     protected final Gson gson = new Gson();
 
-    // JSON setup
+    // JSON setup (+ allow React???)
     protected void setupJson(HttpServletResponse response) {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
+
+        response.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
+        response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+        response.setHeader("Access-Control-Allow-Headers", "*");
     }
 
     // --- Helper methods ---

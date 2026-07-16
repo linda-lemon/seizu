@@ -21,7 +21,7 @@ public class QueryBuilder {
     private final List<String> joins = new ArrayList<>();
     private final List<String> whereClauses = new ArrayList<>();
     private String groupByClause = "";
-    private String havingClause = "";
+    private final List<String> havingClauses = new ArrayList<>(); // support multiple HAVING clauses
 
     private Integer limit;
     private Integer offset;
@@ -103,7 +103,7 @@ public class QueryBuilder {
     public QueryBuilder havingIf(boolean condition, String clause, Object... parameters) {
 
         if (condition) {
-            this.havingClause = clause;
+            havingClauses.add(clause);
 
             for (Object p : parameters) {
                 params.add(p);
@@ -161,8 +161,9 @@ public class QueryBuilder {
             sql.append(" GROUP BY ").append(groupByClause);
         }
 
-        if (!havingClause.isEmpty()) {
-            sql.append(" HAVING ").append(havingClause);
+        if (!havingClauses.isEmpty()) {
+            sql.append(" HAVING ");
+            sql.append(String.join(" AND ", havingClauses));
         }
 
         if (limit != null) {

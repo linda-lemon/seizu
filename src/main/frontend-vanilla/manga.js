@@ -1,3 +1,4 @@
+console.log("manga.js loaded");
 const params = new URLSearchParams(window.location.search);
 
 const id = params.get("id");
@@ -43,10 +44,14 @@ async function loadManga(id) {
         demographics,
         serialisation
     );
+
+
 }
 
 //display manga
 function renderManga(manga, authors, genres, themes, demographics, serialisation) {
+
+    console.log("renderManga called");
 
     const div = document.getElementById("manga");
 
@@ -61,6 +66,14 @@ function renderManga(manga, authors, genres, themes, demographics, serialisation
     const themeNames = themes
         .map(t => t.name)
         .join(", ");
+
+    console.log("demographics received");
+
+    const demographicNames = demographics
+        .map(d => d.name)
+        .join(", ");
+
+    console.log("demographicNames:", demographicNames);
 
     const serialisationName = serialisation
         .map(s => s.name)
@@ -95,5 +108,7 @@ function renderManga(manga, authors, genres, themes, demographics, serialisation
         <p>${manga.background ?? ""}</p>
         
         <p><strong>Themes:</strong> ${themeNames}</p>
+        
+        <p><strong>Demographic(s):</strong> ${demographicNames}</p>
     `;
 }
