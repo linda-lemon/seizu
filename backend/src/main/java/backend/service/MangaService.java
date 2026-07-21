@@ -4,6 +4,8 @@ import backend.mapper.MangaMapper;
 import backend.model.Manga;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class MangaService {
 
@@ -19,5 +21,30 @@ public class MangaService {
 
         return mapper.getMangaById(id);
 
+    }
+
+    // --- Search manga ---
+
+    public List<Manga> search(
+            String query,
+            Integer author,
+            List<Integer> genres,
+            List<Integer> themes,
+            List<Integer> demographics,
+            List<Integer> serialisations,
+            int page,
+            int pageSize,
+            int offset
+    ) {
+        return mapper.search(
+                query,
+                author,
+                genres,
+                themes,
+                demographics,
+                serialisations,
+                pageSize,
+                offset
+        );
     }
 }

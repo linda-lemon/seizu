@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!--This is kind of my custom QueryBuilder class
+ for building dynamic SQL but built-in and better... :0 -->
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="backend.mapper.MangaMapper"> <!--tells MyBatis that the XML belongs to the MangaMapper interface-->
+
+
+    <select id="getMangaById"
+            parameterType="int"
+            resultType="backend.model.Manga"> <!--Every returned row should become a Manga object-->
+
+        SELECT *
+        FROM manga
+        WHERE manga_id = #{id}
+
+    </select>
+
+<select id="search" resultType="backend.model.Manga">
+
+    <!--Default SQL-->
+
+    SELECT DISTINCT m.*
+    FROM manga m
+
+    <!--Author search-->
+
+    <if test="author != null and author != ''">
+        JOIN manga_authors ma
+        ON m.manga_id = ma.manga_id
+        JOIN authors a
+        ON ma.author_id = a.author_id
+    </if>
+
+    <!--Genre search-->
+
+    <if test="genres != null and genres.size() > 0">
+        JOIN manga_genres mg
+        ON m.manga_id = mg.manga_id
+    </if>
+
+    <!--Theme search-->
+
+    <if test="themes != null and themes.size() > 0">
+        JOIN manga_themes mt
+        ON m.manga_id = mt.manga_id
+    </if>
+
+    <!--Demographic search-->
+
+    <if test="demographics != null and demographics.size() > 0">
+        JOIN manga_demographics md
+        ON m.manga_id = md.manga_id
+    </if>
+
+    <!--Serialisation search-->
+
+    <if test="serialisations != null and serialisations.size() > 0">
+        JOIN manga_serialisations ms
+        ON m.manga_id = ms.manga_id
+    </if>
+
+    <where>
+
+        <if test="query != null and query != ''"> <!--if a query exists-->
+            m.title LIKE '%' || #{query} || '%'
+            OR m.title_english LIKE '%' || #{query} || '%'
+            OR m.title_japanese LIKE '%' || #{query} || '%'
+        </if>
+
+        <if test="author != null and author != ''">
+            <if test="query != null and query != ''">
+                AND
+            </if>
+            (
+            a.first_name LIKE '%' || #{author} || '%'
+            OR
+            a.last_name LIKE '%' || #{author} || '%'
+            )
+        </if>
+
+        <if test="genres != null and genres.size() > 0">
+
+            AND
+
+            mg.genre_id IN
+
+            <!--loop through list of genre IDs that were searched for-->
+            <foreach collection="genres"
+                     item="genre"
+                     open="("
+                     separator=","
+                     close=")">
+
+                #{genre}
+
+            </foreach>
+
+        </if>
+
+        <if test="themes != null and themes.size() > 0">
+
+            AND
+
+            mt.theme_id IN
+
+            <!--loop through list of theme IDs that were searched for-->
+            <foreach collection="themes"
+                     item="theme"
+                     open="("
+                     separator=","
+                     close=")">
+
+                #{theme}
+
+            </foreach>
+
+        </if>
+
+        <if test="demographics != null and demographics.size() > 0">
+
+            AND
+
+            md.demographic_id IN
+
+            <!--loop through list of demographic IDs that were searched for-->
+            <foreach collection="demographics"
+                     item="demographic"
+                     open="("
+                     separator=","
+                     close=")">
+
+                #{demographic}
+
+            </foreach>
+
+        </if>
+
+        <if test="serialisations != null and serialisations.size() > 0">
+
+            AND
+
+            ms.serialisation_id IN
+
+            <!--loop through list of serialisation IDs that were searched for-->
+            <foreach collection="serialisations"
+                     item="serialisation"
+                     open="("
+                     separator=","
+                     close=")">
+
+                #{serialisation}
+
+            </foreach>
+
+        </if>
+
+    </where>
+
+    LIMIT #{limit}
+    OFFSET #{offset}
+
+</select>
+
+</mapper>
