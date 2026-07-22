@@ -37,11 +37,13 @@
         ON ma.author_id = a.author_id
     </if>
 
-    <!--Genre search-->
+    <!--Genre search + match all/any option-->
 
     <if test="genres != null and genres.size() > 0">
+
         JOIN manga_genres mg
         ON m.manga_id = mg.manga_id
+
     </if>
 
     <!--Theme search-->
@@ -162,8 +164,28 @@
 
     </where>
 
+    <!--GROUP BY and HAVING-->
+    <if test="match == 'all'">
+
+        GROUP BY m.manga_id
+
+        HAVING 1=1 <!--Add having clause which is automatically true first-->
+
+        <if test="genres != null and genres.size() > 0">
+            AND COUNT(DISTINCT mg.genre_id) = #{genreCount}
+        </if>
+
+        <if test="demographics != null and demographics.size() > 0">
+            AND COUNT(DISTINCT md.demographic_id) = #{demographicCount}
+        </if>
+
+    </if>
+
+
     LIMIT #{limit}
     OFFSET #{offset}
+
+
 
 </select>
 

@@ -1,7 +1,7 @@
 /*
 MyBatis - Replaces DAO layer
 
-Dynamically created SQL is placed in separate XML file!
+Dynamically created SQL is placed in separate XML file - passed up through here.
  */
 
 package backend.mapper;
@@ -23,11 +23,13 @@ public interface MangaMapper {
             @Param("query") String query,
             @Param("author") Integer author,
             @Param("genres") List<Integer> genres,
+            @Param("genreCount") int genreCount, /*pass in number of genres searched for*/
             @Param("themes") List<Integer> themes,
             @Param("demographics") List<Integer> demographics,
             @Param("serialisations") List<Integer> serialisations,
             @Param("limit") int limit,
-            @Param("offset") int offset
+            @Param("offset") int offset,
+            @Param("match") String match
     );
 
 }

@@ -45,7 +45,9 @@ public class MangaController {
 
             @RequestParam(defaultValue = "1") int page,
 
-            @RequestParam(defaultValue = "21") int pageSize
+            @RequestParam(defaultValue = "21") int pageSize,
+
+            @RequestParam(defaultValue = "any") String match
 
     ) {
 
@@ -60,7 +62,8 @@ public class MangaController {
                 serialisation,
                 page,
                 pageSize,
-                offset
+                offset,
+                match
         );
 
     }

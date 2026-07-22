@@ -6,6 +6,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/*
+I don't really understand the use of the service layer. It feels like I'm just passing through multiple identical classes.
+ */
+
 @Service
 public class MangaService {
 
@@ -34,17 +38,20 @@ public class MangaService {
             List<Integer> serialisations,
             int page,
             int pageSize,
-            int offset
+            int offset,
+            String match
     ) {
         return mapper.search(
                 query,
                 author,
                 genres,
+                genres.size(), /*pass in number of genres searched for*/
                 themes,
                 demographics,
                 serialisations,
                 pageSize,
-                offset
+                offset,
+                match
         );
     }
 }
