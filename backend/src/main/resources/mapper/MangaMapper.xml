@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 <!--This is kind of my custom QueryBuilder class
- for building dynamic SQL but built-in and better... :0 -->
+ for building dynamic SQL but built-in and better... :0
+ Contains just SQL, -->
 
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
