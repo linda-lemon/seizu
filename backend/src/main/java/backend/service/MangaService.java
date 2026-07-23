@@ -1,7 +1,7 @@
 package backend.service;
 
 import backend.mapper.MangaMapper;
-import backend.model.Manga;
+import backend.model.*;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -41,17 +41,54 @@ public class MangaService {
             int offset,
             String match
     ) {
+        /*
+        Pass through number of genres/ demographics searched for. Null check beforehand.
+        */
+        int genreCount = genres == null ? 0 : genres.size();
+        int demographicCount = demographics == null ? 0 : demographics.size();
+
         return mapper.search(
                 query,
                 author,
                 genres,
-                genres.size(), /*pass in number of genres searched for*/
+                genreCount,
                 themes,
                 demographics,
+                demographicCount,
                 serialisations,
                 pageSize,
                 offset,
                 match
         );
+    }
+
+    public List<Author> getMangaAuthors(int mangaId) {
+
+        return mapper.getMangaAuthors(mangaId);
+
+    }
+
+    public List<Genre> getMangaGenres(int mangaId) {
+
+        return mapper.getMangaGenres(mangaId);
+
+    }
+
+    public List<Theme> getMangaThemes(int mangaId) {
+
+        return mapper.getMangaThemes(mangaId);
+
+    }
+
+    public List<Demographic> getMangaDemographics(int mangaId) {
+
+        return mapper.getMangaDemographics(mangaId);
+
+    }
+
+    public List<Serialisation> getMangaSerialisation(int mangaId) {
+
+        return mapper.getMangaSerialisation(mangaId);
+
     }
 }

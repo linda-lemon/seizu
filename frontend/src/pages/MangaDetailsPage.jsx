@@ -64,6 +64,7 @@ function MangaDetailsPage() {
         .map(g => g.name)
         .join(", ");
 
+    // TODO Add genre linking inside details page
     // const genreLinks = genres.map(g => (
     //     <Link
     //         key={g.genreId}

@@ -6,10 +6,9 @@ Dynamically created SQL is placed in separate XML file - passed up through here.
 
 package backend.mapper;
 
-import backend.model.Manga;
+import backend.model.*;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -18,7 +17,7 @@ public interface MangaMapper {
 
     Manga getMangaById(int id);
 
-
+//    Mapping variables used in MangaMapper.xml to the received parameters from the search query
     List<Manga> search(
             @Param("query") String query,
             @Param("author") Integer author,
@@ -26,10 +25,21 @@ public interface MangaMapper {
             @Param("genreCount") int genreCount, /*pass in number of genres searched for*/
             @Param("themes") List<Integer> themes,
             @Param("demographics") List<Integer> demographics,
+            @Param("demographicCount") int demographicCount,
             @Param("serialisations") List<Integer> serialisations,
             @Param("limit") int limit,
             @Param("offset") int offset,
             @Param("match") String match
     );
+
+    List<Author> getMangaAuthors(int mangaId);
+
+    List<Genre> getMangaGenres(int mangaId);
+
+    List<Theme> getMangaThemes(int mangaId);
+
+    List<Demographic> getMangaDemographics(int mangaId);
+
+    List<Serialisation> getMangaSerialisation(int mangaId);
 
 }

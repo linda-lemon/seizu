@@ -21,172 +21,211 @@
 
     </select>
 
-<select id="search" resultType="backend.model.Manga">
+    <select id="getMangaAuthors" parameterType="int" resultType="backend.model.Author">
 
-    <!--Default SQL-->
+        SELECT a.*
+        FROM manga_authors ma JOIN authors a ON ma.author_id = a.author_id
+        WHERE ma.manga_id = #{mangaId}
 
-    SELECT DISTINCT m.*
-    FROM manga m
+    </select>
 
-    <!--Author search-->
+    <select id="getMangaGenres" parameterType="int" resultType="backend.model.Genre">
 
-    <if test="author != null and author != ''">
-        JOIN manga_authors ma
-        ON m.manga_id = ma.manga_id
-        JOIN authors a
-        ON ma.author_id = a.author_id
-    </if>
+        SELECT g.*
+        FROM manga_genres mg JOIN genres g ON mg.genre_id = g.genre_id
+        WHERE mg.manga_id = #{mangaId}
 
-    <!--Genre search + match all/any option-->
+    </select>
 
-    <if test="genres != null and genres.size() > 0">
+    <select id="getMangaThemes" parameterType="int" resultType="backend.model.Theme">
 
-        JOIN manga_genres mg
-        ON m.manga_id = mg.manga_id
+        SELECT t.*
+        FROM manga_themes mt JOIN themes t ON mt.theme_id = t.theme_id
+        WHERE mt.manga_id = #{mangaId}
 
-    </if>
+    </select>
 
-    <!--Theme search-->
+    <select id="getMangaDemographics" parameterType="int" resultType="backend.model.Demographic">
 
-    <if test="themes != null and themes.size() > 0">
-        JOIN manga_themes mt
-        ON m.manga_id = mt.manga_id
-    </if>
+        SELECT d.*
+        FROM manga_demographics md JOIN demographics d ON md.demographic_id = d.demographic_id
+        WHERE md.manga_id = #{mangaId}
 
-    <!--Demographic search-->
+    </select>
 
-    <if test="demographics != null and demographics.size() > 0">
-        JOIN manga_demographics md
-        ON m.manga_id = md.manga_id
-    </if>
+    <select id="getMangaSerialisation" parameterType="int" resultType="backend.model.Serialisation">
 
-    <!--Serialisation search-->
+        SELECT s.*
+        FROM manga_serialisations ms JOIN serialisations s ON ms.serialisation_id = s.serialisation_id
+        WHERE ms.manga_id = #{mangaId}
 
-    <if test="serialisations != null and serialisations.size() > 0">
-        JOIN manga_serialisations ms
-        ON m.manga_id = ms.manga_id
-    </if>
+    </select>
 
-    <where>
+    <select id="search" resultType="backend.model.Manga">
 
-        <if test="query != null and query != ''"> <!--if a query exists-->
-            m.title LIKE '%' || #{query} || '%'
-            OR m.title_english LIKE '%' || #{query} || '%'
-            OR m.title_japanese LIKE '%' || #{query} || '%'
-        </if>
+        <!--Default SQL-->
+
+        SELECT DISTINCT m.*
+        FROM manga m
+
+        <!--Author search-->
 
         <if test="author != null and author != ''">
-            <if test="query != null and query != ''">
-                AND
-            </if>
-            (
-            a.first_name LIKE '%' || #{author} || '%'
-            OR
-            a.last_name LIKE '%' || #{author} || '%'
-            )
+            JOIN manga_authors ma
+            ON m.manga_id = ma.manga_id
+            JOIN authors a
+            ON ma.author_id = a.author_id
         </if>
+
+        <!--Genre search + match all/any option-->
 
         <if test="genres != null and genres.size() > 0">
 
-            AND
-
-            mg.genre_id IN
-
-            <!--loop through list of genre IDs that were searched for-->
-            <foreach collection="genres"
-                     item="genre"
-                     open="("
-                     separator=","
-                     close=")">
-
-                #{genre}
-
-            </foreach>
+            JOIN manga_genres mg
+            ON m.manga_id = mg.manga_id
 
         </if>
+
+        <!--Theme search-->
 
         <if test="themes != null and themes.size() > 0">
-
-            AND
-
-            mt.theme_id IN
-
-            <!--loop through list of theme IDs that were searched for-->
-            <foreach collection="themes"
-                     item="theme"
-                     open="("
-                     separator=","
-                     close=")">
-
-                #{theme}
-
-            </foreach>
-
+            JOIN manga_themes mt
+            ON m.manga_id = mt.manga_id
         </if>
+
+        <!--Demographic search-->
 
         <if test="demographics != null and demographics.size() > 0">
-
-            AND
-
-            md.demographic_id IN
-
-            <!--loop through list of demographic IDs that were searched for-->
-            <foreach collection="demographics"
-                     item="demographic"
-                     open="("
-                     separator=","
-                     close=")">
-
-                #{demographic}
-
-            </foreach>
-
+            JOIN manga_demographics md
+            ON m.manga_id = md.manga_id
         </if>
+
+        <!--Serialisation search-->
 
         <if test="serialisations != null and serialisations.size() > 0">
+            JOIN manga_serialisations ms
+            ON m.manga_id = ms.manga_id
+        </if>
 
-            AND
+        <where>
 
-            ms.serialisation_id IN
+            <if test="query != null and query != ''"> <!--if a query exists-->
+                m.title LIKE '%' || #{query} || '%'
+                OR m.title_english LIKE '%' || #{query} || '%'
+                OR m.title_japanese LIKE '%' || #{query} || '%'
+            </if>
 
-            <!--loop through list of serialisation IDs that were searched for-->
-            <foreach collection="serialisations"
-                     item="serialisation"
-                     open="("
-                     separator=","
-                     close=")">
+            <if test="author != null and author != ''">
+                <if test="query != null and query != ''">
+                    AND
+                </if>
+                (
+                a.first_name LIKE '%' || #{author} || '%'
+                OR
+                a.last_name LIKE '%' || #{author} || '%'
+                )
+            </if>
 
-                #{serialisation}
+            <if test="genres != null and genres.size() > 0">
 
-            </foreach>
+                AND
+
+                mg.genre_id IN
+
+                <!--loop through list of genre IDs that were searched for-->
+                <foreach collection="genres"
+                         item="genre"
+                         open="("
+                         separator=","
+                         close=")">
+
+                    #{genre}
+
+                </foreach>
+
+            </if>
+
+            <if test="themes != null and themes.size() > 0">
+
+                AND
+
+                mt.theme_id IN
+
+                <!--loop through list of theme IDs that were searched for-->
+                <foreach collection="themes"
+                         item="theme"
+                         open="("
+                         separator=","
+                         close=")">
+
+                    #{theme}
+
+                </foreach>
+
+            </if>
+
+            <if test="demographics != null and demographics.size() > 0">
+
+                AND
+
+                md.demographic_id IN
+
+                <!--loop through list of demographic IDs that were searched for-->
+                <foreach collection="demographics"
+                         item="demographic"
+                         open="("
+                         separator=","
+                         close=")">
+
+                    #{demographic}
+
+                </foreach>
+
+            </if>
+
+            <if test="serialisations != null and serialisations.size() > 0">
+
+                AND
+
+                ms.serialisation_id IN
+
+                <!--loop through list of serialisation IDs that were searched for-->
+                <foreach collection="serialisations"
+                         item="serialisation"
+                         open="("
+                         separator=","
+                         close=")">
+
+                    #{serialisation}
+
+                </foreach>
+
+            </if>
+
+        </where>
+
+        <!--GROUP BY and HAVING-->
+        <if test="match == 'all'">
+
+            GROUP BY m.manga_id
+
+            HAVING 1=1 <!--Add having clause which is automatically true first-->
+
+            <if test="genres != null and genres.size() > 0">
+                AND COUNT(DISTINCT mg.genre_id) = #{genreCount}
+            </if>
+
+            <if test="demographics != null and demographics.size() > 0">
+                AND COUNT(DISTINCT md.demographic_id) = #{demographicCount}
+            </if>
 
         </if>
 
-    </where>
 
-    <!--GROUP BY and HAVING-->
-    <if test="match == 'all'">
-
-        GROUP BY m.manga_id
-
-        HAVING 1=1 <!--Add having clause which is automatically true first-->
-
-        <if test="genres != null and genres.size() > 0">
-            AND COUNT(DISTINCT mg.genre_id) = #{genreCount}
-        </if>
-
-        <if test="demographics != null and demographics.size() > 0">
-            AND COUNT(DISTINCT md.demographic_id) = #{demographicCount}
-        </if>
-
-    </if>
+        LIMIT #{limit}
+        OFFSET #{offset}
 
 
-    LIMIT #{limit}
-    OFFSET #{offset}
-
-
-
-</select>
+    </select>
 
 </mapper>

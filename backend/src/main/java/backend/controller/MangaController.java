@@ -1,8 +1,8 @@
 package backend.controller;
 
+import backend.model.*;
 import org.springframework.web.bind.annotation.*;
 
-import backend.model.Manga;
 import backend.service.MangaService;
 
 import java.util.List;
@@ -25,6 +25,41 @@ public class MangaController {
     public Manga getManga(@PathVariable int id) {
 
         return service.getMangaById(id);
+
+    }
+
+    @GetMapping("/{mangaId}/authors") // specify endpoint which this method is responsible for. Allows for react to connect to backend.
+    public List<Author> getMangaAuthors(@PathVariable int mangaId) {
+
+        return service.getMangaAuthors(mangaId);
+
+    }
+
+    @GetMapping("/{mangaId}/genres")
+    public List<Genre> getMangaGenres(@PathVariable int mangaId) {
+
+        return service.getMangaGenres(mangaId);
+
+    }
+
+    @GetMapping("/{mangaId}/themes")
+    public List<Theme> getMangaThemes(@PathVariable int mangaId) {
+
+        return service.getMangaThemes(mangaId);
+
+    }
+
+    @GetMapping("/{mangaId}/demographics")
+    public List<Demographic> getMangaDemographics(@PathVariable int mangaId) {
+
+        return service.getMangaDemographics(mangaId);
+
+    }
+
+    @GetMapping("/{mangaId}/serialisation")
+    public List<Serialisation> getMangaSerialisation(@PathVariable int mangaId) {
+
+        return service.getMangaSerialisation(mangaId);
 
     }
 
