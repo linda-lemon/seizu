@@ -1,29 +1,50 @@
-/* --- Sidebar --- */
-.text-sidebar {
+.details-section{
+    display: flex;
+    gap: 20px;
+    height: 700px;
+    align-items: stretch; /* make children fill parent height */
 
-    flex: 1;
+    border-bottom: 1px solid darkgray;
+}
 
+.recommendations-section{
+    display: flex;
     flex-direction: column;
+    text-align: center;
+    margin-left: 30px;
+    margin-right: 30px;
+}
 
-    min-height: 0;
-    background:#222;
+/* --- Sidebar. Hide scrollbar--- */
+.text-sidebar {
+    flex: 1;
     padding: 20px;
 
-    border-radius: 10px;
-
     overflow-y: auto;
+    min-height: 0;
+
+    scrollbar-width: none;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.text-sidebar::-webkit-scrollbar {
+    display: none;
 }
 
 
 /* --- Manga Cover - fixed width --- */
-.manga-image{
-    width: 400px;
+.manga-image {
+    padding-top: 20px;
+    height: fit-content;
     flex-shrink: 0;
-    text-align: center; /*styling alt text*/
+    display: flex;
+    justify-content: center; /*styling alt text*/
 }
 
-.manga-image img{
-    border-radius: 8px;
-    border: 1px solid darkgray;
 
+.manga-image img {
+    height: 100%;
+    width: auto;
+
+    border: 1px solid darkgray;
 }

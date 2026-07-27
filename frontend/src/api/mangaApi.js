@@ -80,6 +80,9 @@ export async function getMangaDemographics(id) {
 export async function getMangaSerialisation(id) {
     return fetchJson(`${MANGA_URL}/${id}/serialisation`);
 }
+export async function getMangaRecommendations(id) {
+    return fetchJson(`${MANGA_URL}/${id}/recommendations`);
+}
 
 // helper classes
 

@@ -10,6 +10,7 @@ import Pagination from "../components/Pagination.jsx";
 import {fetchManga} from "../api/mangaApi.js";
 import {getGenres} from "../api/genreApi.js";
 import {getDemographics} from "../api/demographicApi.js";
+import TopBar from "../components/TopBar.jsx";
 
 
 function SearchPage() {
@@ -111,9 +112,7 @@ function SearchPage() {
           */
         <div className="page">
 
-            <div className="topbar">
-                <h1>Manga Search</h1>
-            </div>
+            <TopBar title="Welcome to MangaSearch!"/>
 
             <div className="layout">
                 <div className="sidebar">

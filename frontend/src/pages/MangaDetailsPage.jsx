@@ -5,8 +5,11 @@ import "../MangaDetailsPage.css";
 
 import {
     getMangaById, getMangaGenres, getMangaAuthors, getMangaThemes,
-    getMangaDemographics, getMangaSerialisation
+    getMangaDemographics, getMangaSerialisation, getMangaRecommendations
 } from "../api/mangaApi.js";
+import MangaList from "../components/RecommendationList.jsx";
+import RecommendationList from "../components/RecommendationList.jsx";
+import TopBar from "../components/TopBar.jsx";
 
 function MangaDetailsPage() {
 
@@ -20,6 +23,7 @@ function MangaDetailsPage() {
     const [themes, setThemes] = useState([]);
     const [demographics, setDemographics] = useState([]);
     const [serialisation, setSerialisation] = useState([]);
+    const [recommendations, setRecommendations] = useState([]);
 
 
     // --- Load manga details ---
@@ -35,6 +39,9 @@ function MangaDetailsPage() {
             const themeData = await getMangaThemes(id);
             const demographicData = await getMangaDemographics(id);
             const serialisationData = await getMangaSerialisation(id);
+            const recommendationData = await getMangaRecommendations(id);
+            console.log("Recommendations:", recommendationData); // debug
+
 
             setManga(mangaData);
 
@@ -43,11 +50,16 @@ function MangaDetailsPage() {
             setThemes(themeData);
             setDemographics(demographicData);
             setSerialisation(serialisationData);
+            setRecommendations(recommendationData);
         }
 
         loadManga();
 
     }, [id]);
+
+    useEffect(() => { // debug
+        console.log(recommendations);
+    }, [recommendations]);
 
     if (!manga) {
         return <p>Loading...</p>;
@@ -91,61 +103,65 @@ function MangaDetailsPage() {
 
     return (
 
-        <div className="page">
+        <div>
+            <div className="page">
 
-            <div className="topbar">
-                <button onClick={() => navigate("/")}>
-                    Back to Search
-                </button>
-            </div>
+                <TopBar title={manga.title}/> {/*ok i kinda love React now*/}
 
+                <div className="details-section">
 
-            <div className="layout">
+                    <div className="text-sidebar">
+                        <h2>ENG: {manga.titleEnglish}</h2>
+                        <h2>JAP: {manga.titleJapanese}</h2>
 
-                <div className="text-sidebar">
-                    <h1>{manga.title}</h1>
-                    <h2>ENG: {manga.titleEnglish}</h2>
-                    <h2>JAP: {manga.titleJapanese}</h2>
+                        <p><strong>Author(s):</strong> {authorNames}</p>
 
-                    <p><strong>Author(s):</strong> {authorNames}</p>
+                        <p><strong>Serialisation:</strong> {serialisationName}</p>
 
-                    <p><strong>Serialisation:</strong> {serialisationName}</p>
+                        {/*<p>*/}
+                        {/*    <strong>Genre(s):</strong>{" "}*/}
+                        {/*    {genreLinks.map((link, index) => (*/}
+                        {/*        <span key={index}>*/}
+                        {/*            {link}*/}
+                        {/*            {index < genreLinks.length - 1 && ", "}*/}
+                        {/*        </span>*/}
+                        {/*    ))}*/}
+                        {/*</p>*/}
 
-                    {/*<p>*/}
-                    {/*    <strong>Genre(s):</strong>{" "}*/}
-                    {/*    {genreLinks.map((link, index) => (*/}
-                    {/*        <span key={index}>*/}
-                    {/*            {link}*/}
-                    {/*            {index < genreLinks.length - 1 && ", "}*/}
-                    {/*        </span>*/}
-                    {/*    ))}*/}
-                    {/*</p>*/}
+                        <p><strong>Genre(s):</strong> {genreNames}</p>
 
-                    <p><strong>Genre(s):</strong> {genreNames}</p>
+                        <p><strong>Theme(s):</strong> {themeNames}</p>
 
-                    <p><strong>Theme(s):</strong> {themeNames}</p>
+                        <p><strong>Demographic(s):</strong> {demographicNames}</p>
 
-                    <p><strong>Demographic:</strong> {demographicNames}</p>
+                        <p><strong>Score:</strong> {manga.score} by {manga.scoredBy} people</p>
 
-                    <p><strong>Score:</strong> {manga.score} by {manga.scoredBy} people</p>
+                        <p><strong>Released:</strong> {manga.startDate}</p>
 
-                    <p><strong>Status:</strong> {manga.status}</p>
+                        <p><strong>Status:</strong> {manga.status}</p>
 
-                    <p><strong>Volumes:</strong> {manga.volumes}</p>
+                        <p><strong>Length:</strong> {manga.volumes} volumes and {manga.chapters} chapters </p>
 
-                    <p><strong>Chapters:</strong> {manga.chapters}</p>
+                        <p><strong>Synopsis:</strong> {manga.synopsis}</p>
 
-                    <p><strong>Synopsis:</strong> {manga.synopsis}</p>
+                        <p>{manga.background ?? ""}</p>
 
-                    <p>{manga.background ?? ""}</p>
+                    </div>
+
+                    <div className="manga-image">
+                        <img src={manga.mainPicture} alt={manga.title}/>
+                    </div>
 
                 </div>
 
-                <div className="manga-image">
-                    <img src={manga.mainPicture} alt={manga.title}/>
-                </div>
-
             </div>
+
+            <div className="recommendations-section">
+                <h2>Similar works</h2>
+                <RecommendationList
+                    recommendations={recommendations}/> {/*pass list of mangas into RecommendationList*/}
+            </div>
+
         </div>
     );
 }

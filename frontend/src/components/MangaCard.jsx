@@ -13,7 +13,6 @@ function MangaCard({manga}) { // pass in the "prop" i.e. parameter
 
                     <p>{manga.titleEnglish}</p>
                     <p>{manga.titleJapanese}</p>
-                    <p>Released {manga.startDate}</p>
 
                 </div>
 

@@ -10,10 +10,82 @@
 
 <mapper namespace="backend.mapper.MangaMapper"> <!--tells MyBatis that the XML belongs to the MangaMapper interface-->
 
+    <!-- Full manga object used for recommendation system (and details page in future). What is a result map?? -->
+    <resultMap id="mangaDetailsMap"
+               type="backend.model.MangaDetails">
+
+        <id property="mangaId" column="manga_id"/>
+
+        <result property="title" column="title"/>
+        <result property="titleEnglish" column="title_english"/>
+        <result property="titleJapanese" column="title_japanese"/>
+
+        <result property="score" column="score"/>
+        <result property="scoredBy" column="scored_by"/>
+
+        <result property="status" column="status"/>
+        <result property="volumes" column="volumes"/>
+        <result property="chapters" column="chapters"/>
+
+        <result property="synopsis" column="synopsis"/>
+        <result property="background" column="background"/>
+        <result property="mainPicture" column="main_picture"/>
+
+        <!-- Relationships -->
+
+        <collection property="authors"
+                    javaType="ArrayList"
+                    ofType="backend.model.Author"
+                    select="getMangaAuthors"
+                    column="manga_id"/>
+
+        <collection property="genres"
+                    javaType="ArrayList"
+                    ofType="backend.model.Genre"
+                    select="getMangaGenres"
+                    column="manga_id"/>
+
+        <collection property="themes"
+                    javaType="ArrayList"
+                    ofType="backend.model.Theme"
+                    select="getMangaThemes"
+                    column="manga_id"/>
+
+        <collection property="demographics"
+                    javaType="ArrayList"
+                    ofType="backend.model.Demographic"
+                    select="getMangaDemographics"
+                    column="manga_id"/>
+
+        <collection property="serialisations"
+                    javaType="ArrayList"
+                    ofType="backend.model.Serialisation"
+                    select="getMangaSerialisation"
+                    column="manga_id"/>
+
+    </resultMap>
+
+
+    <select id="getAllMangaDetails" resultMap="mangaDetailsMap"> <!--Use my result map???-->
+
+        SELECT *
+        FROM manga
+
+    </select>
 
     <select id="getMangaById"
             parameterType="int"
             resultType="backend.model.Manga"> <!--Every returned row should become a Manga object-->
+
+        SELECT *
+        FROM manga
+        WHERE manga_id = #{id}
+
+    </select>
+
+    <select id="getMangaDetailsById"
+            parameterType="int"
+            resultMap="mangaDetailsMap">
 
         SELECT *
         FROM manga

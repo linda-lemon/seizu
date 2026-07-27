@@ -1,187 +1,236 @@
 /*
 Copied straight from my original vanillaJS frontend CSS!
 */
+@import url('https://fonts.googleapis.com/css2?family=Work Sans:wght@350;400;500&display=swap');
+
+button {
+    background-color: #000;
+    border-color: darkgray;
+    border-style: solid;
+    border-radius: 8px;
+    border-width: 1px;
+    font-family: "Work Sans", sans-serif;
+    color: #fff;
+    font-size: 18px;
+    padding: 10px 24px;
+}
+
+button:hover {
+    border-color: #fff;
+}
 
 /*link styling*/
+
 a {
-  color: white;
+    color: white;
 }
 
 a:link {
-  text-decoration: none;
+    text-decoration: none;
 }
 
 html, body {
-  height: 100%;
-  margin: 10px;
+    height: 100%;
+    margin: 10px;
 }
 
 body {
-  font-family: "Courier New", serif;
-  background: black;
-  color: white;
-  display: flex;
-  flex-direction: column;
+    font-family: "Work Sans", sans-serif;
+    background: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
 }
 
 /*React page*/
 .page {
-  height: 100vh;
 
-  display: flex;
-  flex-direction: column;
+    font-family: "Work Sans", sans-serif;
+    height: 100vh;
 
-  overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    overflow: visible;
 }
 
 .layout {
-  flex: 1;
-  display: flex;
-  gap: 20px;
+    flex: 1;
+    display: flex;
+    gap: 20px;
 
-  min-height: 0; /* allows children to shrink & scroll instead of forcing page to be tall */
-  overflow: hidden;
+    min-height: 0; /* allows children to shrink & scroll instead of forcing page to be tall */
+    overflow: hidden;
 }
 
 /* Top bar */
-.topbar {
-  display: flex;
-  justify-content: center; /* horizontally center */
-  align-items: center; /* vertically align */
-  text-align: center;/* centre text*/
 
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    height: 60px;
+
+    display: flex;
+    justify-content: center; /*horizontally centre*/
+    align-items: center; /*vertically align*/
+
+    background: #000;
+    border-bottom: 1px solid darkgray;
+}
+
+
+.topbar h1 {
+    margin: 0;
+}
+
+
+.home-button {
+    position: absolute;
+
+    right: 20px;
+
+    padding: 8px 15px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
 }
 
 /* --- Sidebar --- */
 .sidebar {
-  width: 250px;
+    width: 250px;
 
-  background:#222;
-  padding: 15px;
-  border-radius: 10px;
+    padding: 15px;
 
-  overflow-y: auto;
+    border-right: 1px solid darkgray;
+
+    overflow-y: auto;
 }
 
 /* Filter group spacing */
 .filter-group {
-  margin-bottom: 15px;
+    margin-bottom: 15px;
 }
 
 /* Filter group labels */
 .filter-group > label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
 }
 
 .sidebar input [type="text"],
 .sidebar select {
-  width: 100%;
+    width: 100%;
 }
 
 input, select, button {
-  padding: 8px;
+    padding: 8px;
 }
 
 .radio-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .radio-group label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
 }
 
 .checkbox-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .checkbox-row input {
-  margin: 0;
+    margin: 0;
 }
 
 .checkbox-row span {
-  flex: 1;
+    flex: 1;
 }
 
 .checkbox-group label {
-  display: block; /*display one on top of each other*/
-  margin-bottom: 8px;
+    display: block; /*display one on top of each other*/
+    margin-bottom: 8px;
 }
 
 /* --- Main content --- */
 .main {
-  flex: 1;
+    flex: 1;
 
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 
-  min-height: 0;
+    min-height: 0;
 }
 
 /* Results grid */
 .results {
-  flex: 1;
+    margin-top: 10px;
 
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+    flex: 1;
 
-  overflow-y: auto;
-  min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    overflow-y: auto;
+    min-height: 0;
 }
 
 /* Manga cards */
 .card {
-  flex: 1;
-  display: flex;
+    flex: 1;
+    display: flex;
 
-  justify-content: center; /* horizontally center */
-  align-items: center; /* vertically align */
+    justify-content: center; /* horizontally center */
+    align-items: center; /* vertically align */
 
-  background:#222;
-  border-radius:8px;
-  border: 2px solid transparent;
+    border: 1px solid darkgray;
+    border-radius: 8px;
 
-  cursor: pointer;
+    cursor: pointer;
 
 }
 
 .card:hover {
-  text-decoration: none;
-  font-style: normal;
-  border-color: darkgray; /*show border on hover*/
+    text-decoration: none;
+    font-style: normal;
+    border: 1px solid white; /*highlight border on hover*/
+    background-color: #222;
 }
 
 .card-text {
-  margin: 10px;
+    margin: 10px;
 }
 
 .card img {
-  margin:10px;
-  width: 150px;
-  height: 230px;
-  object-fit: cover;
+    margin: 10px;
+    width: 150px;
+    height: 230px;
+    object-fit: cover;
 
-  border-radius: 3px;
+    border-radius: 3px;
 
-  text-align: center; /*styling alt text*/
+    text-align: center; /*styling alt text*/
 }
 
 /* Page navigation bar */
 .pagination {
-  padding: 10px;
+    padding: 10px;
 
-  display: flex;
-  justify-content: center; /* horizontally center */
-  align-items: center; /* vertically align */
-  gap: 15px; /* space between buttons and page number */
+    display: flex;
+    justify-content: center; /* horizontally center */
+    align-items: center; /* vertically align */
+    gap: 15px; /* space between buttons and page number */
 
 }
