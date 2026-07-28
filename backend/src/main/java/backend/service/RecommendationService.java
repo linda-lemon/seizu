@@ -43,7 +43,7 @@ public class RecommendationService {
     }
 
     /*
-    Build complete recommendation object by calculating shared attributes (genres, themes etc.)
+    Build complete recommendation object by calculating shared attributes (genres, themes etc. for display later)
     then calling calculate score methods.
      */
 
