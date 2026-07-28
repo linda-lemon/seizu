@@ -5,11 +5,11 @@ import "../MangaDetailsPage.css";
 
 import {
     getMangaById, getMangaGenres, getMangaAuthors, getMangaThemes,
-    getMangaDemographics, getMangaSerialisation, getMangaRecommendations
+    getMangaDemographics, getMangaSerialisation, getMangaRecommendations, getMangaSemanticRecommendations
 } from "../api/mangaApi.js";
-import MangaList from "../components/RecommendationList.jsx";
 import RecommendationList from "../components/RecommendationList.jsx";
 import TopBar from "../components/TopBar.jsx";
+import SemanticRecommendationList from "../components/SemanticRecommendationList.jsx";
 
 function MangaDetailsPage() {
 
@@ -24,6 +24,7 @@ function MangaDetailsPage() {
     const [demographics, setDemographics] = useState([]);
     const [serialisation, setSerialisation] = useState([]);
     const [recommendations, setRecommendations] = useState([]);
+    const [semanticRecommendations, setSemanticRecommendations] = useState([]);
 
 
     // --- Load manga details ---
@@ -40,7 +41,9 @@ function MangaDetailsPage() {
             const demographicData = await getMangaDemographics(id);
             const serialisationData = await getMangaSerialisation(id);
             const recommendationData = await getMangaRecommendations(id);
+            const semanticRecommendationData = await getMangaSemanticRecommendations(id);
             console.log("Recommendations:", recommendationData); // debug
+            console.log("Semantic Recommendations:", semanticRecommendationData); // debug
 
 
             setManga(mangaData);
@@ -51,6 +54,7 @@ function MangaDetailsPage() {
             setDemographics(demographicData);
             setSerialisation(serialisationData);
             setRecommendations(recommendationData);
+            setSemanticRecommendations(semanticRecommendationData);
         }
 
         loadManga();
@@ -158,8 +162,13 @@ function MangaDetailsPage() {
 
             <div className="recommendations-section">
                 <h2>Similar works</h2>
+                <h3>Metadata recommendation system</h3>
                 <RecommendationList
                     recommendations={recommendations}/> {/*pass list of mangas into RecommendationList*/}
+
+                <h3>Semantic recommendation system</h3>
+                <SemanticRecommendationList
+                    recommendations={semanticRecommendations}/>
             </div>
 
         </div>

@@ -13,6 +13,7 @@
 
         SELECT *
         FROM genres
+        WHERE genres.name NOT LIKE "Ecchi"
 
     </select>
 

@@ -2,7 +2,9 @@
 
 <!--This is kind of my custom QueryBuilder class
  for building dynamic SQL but built-in and better... :0
- Contains just SQL, -->
+ Contains just SQL,
+ FIXME Hardcoded hidden genre filtering!!! Straight into SQL!
+ -->
 
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
@@ -69,7 +71,14 @@
     <select id="getAllMangaDetails" resultMap="mangaDetailsMap"> <!--Use my result map???-->
 
         SELECT *
-        FROM manga
+        FROM manga m
+        WHERE NOT EXISTS (
+        SELECT 1
+        FROM manga_genres mg
+        JOIN genres g ON mg.genre_id = g.genre_id
+        WHERE mg.manga_id = m.manga_id
+        AND g.name = "Ecchi"
+        )
 
     </select>
 
@@ -78,8 +87,15 @@
             resultType="backend.model.Manga"> <!--Every returned row should become a Manga object-->
 
         SELECT *
-        FROM manga
+        FROM manga m
         WHERE manga_id = #{id}
+        AND NOT EXISTS (
+        SELECT 1
+        FROM manga_genres mg
+        JOIN genres g ON mg.genre_id = g.genre_id
+        WHERE mg.manga_id = m.manga_id
+        AND g.name = "Ecchi"
+        )
 
     </select>
 
@@ -88,8 +104,15 @@
             resultMap="mangaDetailsMap">
 
         SELECT *
-        FROM manga
+        FROM manga m
         WHERE manga_id = #{id}
+        AND NOT EXISTS (
+        SELECT 1
+        FROM manga_genres mg
+        JOIN genres g ON mg.genre_id = g.genre_id
+        WHERE mg.manga_id = m.manga_id
+        AND g.name = "Ecchi"
+        )
 
     </select>
 
@@ -105,7 +128,7 @@
 
         SELECT g.*
         FROM manga_genres mg JOIN genres g ON mg.genre_id = g.genre_id
-        WHERE mg.manga_id = #{mangaId}
+        WHERE mg.manga_id = #{mangaId} AND g.name NOT LIKE "Ecchi"
 
     </select>
 
@@ -179,9 +202,21 @@
             ON m.manga_id = ms.manga_id
         </if>
 
+        <!--WHERE-->
+
         <where>
 
+            NOT EXISTS (
+            SELECT 1
+            FROM manga_genres mg
+            JOIN genres g ON mg.genre_id = g.genre_id
+            WHERE mg.manga_id = m.manga_id
+            AND g.name = "Ecchi"
+            )
+
             <if test="query != null and query != ''"> <!--if a query exists-->
+                AND
+
                 m.title LIKE '%' || #{query} || '%'
                 OR m.title_english LIKE '%' || #{query} || '%'
                 OR m.title_japanese LIKE '%' || #{query} || '%'
@@ -204,7 +239,7 @@
 
                 mg.genre_id IN
 
-                <!--loop through list of genre IDs that were searched for-->
+                <!--loop through list of genres IDs that were searched for-->
                 <foreach collection="genres"
                          item="genre"
                          open="("
