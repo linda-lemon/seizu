@@ -8,7 +8,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/manga")
-@CrossOrigin(origins = "http://localhost:5173")
 public class SemanticRecommendationController {
 
     private final SemanticRecommendationService service;

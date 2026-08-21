@@ -26,6 +26,9 @@ function MangaDetailsPage() {
     const [recommendations, setRecommendations] = useState([]);
     const [semanticRecommendations, setSemanticRecommendations] = useState([]);
 
+    const [recommendationsLoading, setRecommendationsLoading] = useState(true);
+    const [semanticRecommendationsLoading, setSemanticRecommendationsLoading] = useState(true);
+
 
     // --- Load manga details ---
 
@@ -33,18 +36,25 @@ function MangaDetailsPage() {
 
         async function loadManga() {
 
+            setManga(null);
+
             const mangaData = await getMangaById(id);
 
-            const authorData = await getMangaAuthors(id);
-            const genreData = await getMangaGenres(id);
-            const themeData = await getMangaThemes(id);
-            const demographicData = await getMangaDemographics(id);
-            const serialisationData = await getMangaSerialisation(id);
-            const recommendationData = await getMangaRecommendations(id);
-            const semanticRecommendationData = await getMangaSemanticRecommendations(id);
-            console.log("Recommendations:", recommendationData); // debug
-            console.log("Semantic Recommendations:", semanticRecommendationData); // debug
+            // Load details simultaneously
 
+            const [
+                authorData,
+                genreData,
+                themeData,
+                demographicData,
+                serialisationData
+            ] = await Promise.all([ // simultaneous loading!
+                getMangaAuthors(id),
+                getMangaGenres(id),
+                getMangaThemes(id),
+                getMangaDemographics(id),
+                getMangaSerialisation(id),
+            ]);
 
             setManga(mangaData);
 
@@ -53,8 +63,30 @@ function MangaDetailsPage() {
             setThemes(themeData);
             setDemographics(demographicData);
             setSerialisation(serialisationData);
+
+            // recommendations can load last. Load metadata and semantic recs simultaneously
+
+            const [
+                recommendationData,
+                semanticRecommendationData
+            ] = await Promise.all([
+                getMangaRecommendations(id),
+                getMangaSemanticRecommendations(id)
+            ]);
+
             setRecommendations(recommendationData);
+
+            // Loading message
+            setRecommendationsLoading(false);
+
             setSemanticRecommendations(semanticRecommendationData);
+
+            // Loading message
+            setSemanticRecommendationsLoading(false);
+
+
+            // console.log("Recommendations:", recommendationData); // debug
+            // console.log("Semantic Recommendations:", semanticRecommendationData); // debug
         }
 
         loadManga();
@@ -107,72 +139,94 @@ function MangaDetailsPage() {
 
     return (
 
-        <div>
-            <div className="page">
+        <div className="page">
 
-                <TopBar title={manga.title}/> {/*ok i kinda love React now*/}
+            <TopBar title={manga.title}/> {/*ok i kinda love React now*/}
 
-                <div className="details-section">
+            <div className="details-section">
 
-                    <div className="text-sidebar">
-                        <h2>ENG: {manga.titleEnglish}</h2>
-                        <h2>JAP: {manga.titleJapanese}</h2>
+                <div className="text-sidebar">
+                    <div className="major-minor-details-container">
+                        <div className="major-details-section">
+                            <h3>ENG: {manga.titleEnglish}</h3>
+                            <h3>JAP: {manga.titleJapanese}</h3>
+                            <p>By <strong> {authorNames}</strong></p>
+                            <p>Released <strong> {manga.startDate}</strong></p>
+                            <p>Rated <strong> {manga.score}</strong> by <strong>{manga.scoredBy}</strong> people</p>
+                        </div>
 
-                        <p><strong>Author(s):</strong> {authorNames}</p>
+                        <div className="minor-details-section">
 
-                        <p><strong>Serialisation:</strong> {serialisationName}</p>
+                            <p>Serialisation:<strong> {serialisationName}</strong></p>
 
-                        {/*<p>*/}
-                        {/*    <strong>Genre(s):</strong>{" "}*/}
-                        {/*    {genreLinks.map((link, index) => (*/}
-                        {/*        <span key={index}>*/}
-                        {/*            {link}*/}
-                        {/*            {index < genreLinks.length - 1 && ", "}*/}
-                        {/*        </span>*/}
-                        {/*    ))}*/}
-                        {/*</p>*/}
+                            {/*<p>*/}
+                            {/*    <strong>Genre(s):</strong>{" "}*/}
+                            {/*    {genreLinks.map((link, index) => (*/}
+                            {/*        <span key={index}>*/}
+                            {/*            {link}*/}
+                            {/*            {index < genreLinks.length - 1 && ", "}*/}
+                            {/*        </span>*/}
+                            {/*    ))}*/}
+                            {/*</p>*/}
 
-                        <p><strong>Genre(s):</strong> {genreNames}</p>
+                            <p>Length:<strong> {manga.volumes} volumes</strong> and <strong>{manga.chapters} chapters</strong>
+                            </p>
 
-                        <p><strong>Theme(s):</strong> {themeNames}</p>
+                            <p>Status:<strong> {manga.status}</strong></p>
 
-                        <p><strong>Demographic(s):</strong> {demographicNames}</p>
+                            <p>Genre(s):<strong> {genreNames}</strong></p>
 
-                        <p><strong>Score:</strong> {manga.score} by {manga.scoredBy} people</p>
+                            <p>Theme(s):<strong> {themeNames}</strong></p>
 
-                        <p><strong>Released:</strong> {manga.startDate}</p>
+                            <p>Demographic(s):<strong> {demographicNames}</strong></p>
 
-                        <p><strong>Status:</strong> {manga.status}</p>
+                        </div>
+                    </div>
 
-                        <p><strong>Length:</strong> {manga.volumes} volumes and {manga.chapters} chapters </p>
+                    <div className="synopsis-section">
 
-                        <p><strong>Synopsis:</strong> {manga.synopsis}</p>
+                        <p>{manga.synopsis}</p>
 
                         <p>{manga.background ?? ""}</p>
-
                     </div>
+                </div>
 
-                    <div className="manga-image">
-                        <img src={manga.mainPicture} alt={manga.title}/>
-                    </div>
-
+                <div className="manga-image">
+                    <img src={manga.mainPicture} alt={manga.title}/>
                 </div>
 
             </div>
 
+
             <div className="recommendations-section">
                 <h2>Similar works</h2>
-                <h3>Metadata recommendation system</h3>
-                <RecommendationList
-                    recommendations={recommendations}/> {/*pass list of mangas into RecommendationList*/}
 
-                <h3>Semantic recommendation system</h3>
-                <SemanticRecommendationList
-                    recommendations={semanticRecommendations}/>
+                <div className="metadata-recommendations">
+                    <h3>Metadata recommendations</h3>
+                    {recommendationsLoading // if recommendations are still loading, display loading message
+                        ? <p>Finding recommendations...</p>
+                        : <RecommendationList
+                            recommendations={recommendations}
+                        />
+                    } {/*pass list of mangas into RecommendationList*/}
+                </div>
+
+                <div className="semantic-recommendations">
+                    <h3>Semantic search recommendations</h3>
+                    {semanticRecommendationsLoading
+                        ? <p>Analysing synopsis similarity...</p>
+                        :
+                        <SemanticRecommendationList
+                            recommendations={semanticRecommendations}
+                        />
+                    }
+                </div>
+
             </div>
-
         </div>
-    );
+
+    )
+        ;
 }
 
 export default MangaDetailsPage;

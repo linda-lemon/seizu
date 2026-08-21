@@ -10,4 +10,9 @@ public class BackendApplication {
         SpringApplication.run(BackendApplication.class, args);
     }
 
+//    @Bean
+//    CommandLineRunner run(EmbeddingImportService service) {
+//        return args -> service.importEmbeddings();
+//    }
 }
+

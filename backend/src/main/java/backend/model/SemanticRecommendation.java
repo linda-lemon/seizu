@@ -1,6 +1,8 @@
 package backend.model;
 
-public class SemanticRecommendation {
+import java.io.Serializable;
+
+public class SemanticRecommendation implements Serializable {
 
     private MangaDetails manga;
 

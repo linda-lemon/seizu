@@ -9,7 +9,6 @@ import java.util.List;
 /*
 I don't really understand the use of the service layer. It feels like I'm just passing through multiple identical classes.
  */
-
 @Service
 public class MangaService {
 

@@ -37,7 +37,7 @@ public class RecommendationService {
                 )
                 .sorted((a, b) ->
                         Double.compare(b.getScore(), a.getScore())) //sort each recommendation object by its score. Which sorting algo?
-                .limit(6) // keep only top 9
+                .limit(3) // keep only top 3
                 .toList(); //
 
     }
@@ -134,7 +134,7 @@ public class RecommendationService {
 
         // Score is calculated sequentially, first comparing genre, then theme etc. Then adding all percentages together
 
-        double genreScore =
+        double genreScore = // create HashSets for every manga comparison
                 calculateSimilarity(
                         getGenreIds(source.getGenres()), // get list of genres IDs and pass into compareGenres method
                         getGenreIds(candidate.getGenres())

@@ -1,8 +1,10 @@
 package backend.model;
 
-public record Author(
+import java.io.Serializable;
+
+public record Author (
         int authorId,
         String firstName,
         String lastName
-) {
+) implements Serializable {
 }

@@ -1,5 +1,6 @@
 package backend.model;
 
+import java.io.Serializable;
 import java.util.List;
 
 /*
@@ -7,7 +8,7 @@ Used for recommendation service initially,
 TODO refactor frontend MangaDetailsPage.jsx using this to simplify it
  */
 
-public class MangaDetails {
+public class MangaDetails implements Serializable {
 
     private int mangaId;
     private String title;
