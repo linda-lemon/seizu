@@ -1,5 +1,4 @@
-# Manga Project
-
+# Seizu
 A full-stack web application for browsing, searching, and filtering manga using a custom-built Java backend and REST API.
 
 ---
