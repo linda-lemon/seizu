@@ -22,6 +22,3 @@ The system exposes a REST-style API that serves JSON responses to the frontend.
 ### Frontend
 - HTML
 - React
----
-
-## Architecture
