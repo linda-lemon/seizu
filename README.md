@@ -1,4 +1,4 @@
-# Seiza [星座]
+# Seizu [星図]
 A full-stack web application for browsing, searching, and filtering manga using a custom-built Java backend and REST API.
 
 ---
